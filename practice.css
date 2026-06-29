@@ -1,0 +1,77 @@
+/* Practice section + Virtual Terminal — extends style.css */
+
+.side-actions { padding: 0 10px 10px; display: flex; flex-direction: column; gap: 4px; }
+.side-btn {
+  background: transparent; color: var(--green); border: 1px solid rgba(0,255,156,0.2);
+  padding: 8px 10px; text-align: left; font-family: inherit; font-size: 12px;
+  cursor: pointer; text-transform: uppercase; letter-spacing: 0.5px;
+}
+.side-btn:hover { border-color: var(--green); background: rgba(0,255,156,0.06); }
+.side-btn.active { background: rgba(0,255,156,0.1); border-color: var(--green); }
+
+.practice-cats { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0; }
+
+.diff {
+  font-size: 10px; text-transform: uppercase; padding: 2px 6px;
+  border: 1px solid currentColor; letter-spacing: 1px; margin-left: 6px;
+}
+.diff-easy, .vt-diff-easy { color: #58e07a; }
+.diff-medium, .vt-diff-medium { color: #f0c060; }
+.diff-hard, .vt-diff-hard { color: #ff7a59; }
+.diff-insane, .vt-diff-insane { color: #ff3860; }
+
+.card.lab { border-left: 3px solid var(--red); }
+.card.lab:hover { box-shadow: 0 0 0 1px var(--red), 0 0 24px rgba(255,56,96,0.15); }
+
+.vt-wrap {
+  margin: 16px 0;
+  border: 1px solid rgba(0,255,156,0.3);
+  background: #000;
+  font-family: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+  box-shadow: 0 0 30px rgba(0,255,156,0.08), inset 0 0 80px rgba(0,255,156,0.03);
+}
+.vt-titlebar {
+  background: #0a0a0a; border-bottom: 1px solid rgba(0,255,156,0.2);
+  padding: 6px 10px; display: flex; align-items: center; gap: 6px;
+  font-size: 11px; color: #9aa;
+}
+.vt-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.vt-dot.red { background: #ff5f56; }
+.vt-dot.yellow { background: #ffbd2e; }
+.vt-dot.green { background: #27c93f; }
+.vt-title { margin-left: 8px; flex: 1; opacity: 0.85; }
+.vt-x {
+  background: transparent; border: 1px solid rgba(255,56,96,0.4);
+  color: #ff3860; font-family: inherit; font-size: 10px;
+  padding: 2px 8px; cursor: pointer; text-transform: uppercase;
+}
+.vt-x:hover { background: rgba(255,56,96,0.1); }
+
+.vt-screen {
+  height: 480px; overflow-y: auto; padding: 14px 16px;
+  font-size: 13px; line-height: 1.5; color: #c8ffd8;
+  background: repeating-linear-gradient(0deg, rgba(0,255,156,0.02) 0, rgba(0,0,0,0) 2px, rgba(0,0,0,0) 4px), #000;
+}
+.vt-screen::-webkit-scrollbar { width: 8px; }
+.vt-screen::-webkit-scrollbar-thumb { background: rgba(0,255,156,0.2); }
+.vt-line { white-space: pre-wrap; word-break: break-word; }
+.vt-stdin { color: #fff; }
+.vt-stdout { color: #c8ffd8; }
+.vt-system { color: #6a8a7a; font-style: italic; }
+.vt-ok { color: #58e07a; font-weight: 600; }
+.vt-inputline { display: flex; align-items: center; margin-top: 4px; }
+.vt-prompt { color: #58e07a; white-space: pre; }
+.vt-input {
+  flex: 1; background: transparent; border: 0; outline: 0; color: #fff;
+  font-family: inherit; font-size: 13px; padding: 0; margin-left: 2px;
+  caret-color: transparent;
+}
+.vt-caret {
+  color: #58e07a; animation: vt-blink 1s steps(1) infinite; margin-left: -8px;
+}
+@keyframes vt-blink { 50% { opacity: 0; } }
+.vt-statusbar {
+  background: #0a0a0a; border-top: 1px solid rgba(0,255,156,0.2);
+  padding: 6px 12px; display: flex; gap: 18px; flex-wrap: wrap;
+  font-size: 11px; color: #8aa; text-transform: uppercase; letter-spacing: 0.5px;
+}
